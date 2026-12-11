@@ -70,9 +70,9 @@ class MainActivity : Activity() {
         content.addView(text("نتایج در همین گوشی ذخیره می‌شوند.", 12, 0xFFB7C4D8.toInt()))
     }
 
-    private fun text(value: String, size: Float, color: Int, bold: Boolean = false) =
+    private fun text(value: String, size: Int, color: Int, bold: Boolean = false) =
         TextView(this).apply {
-            text = value; textSize = size; setTextColor(color)
+            text = value; textSize = size.toFloat(); setTextColor(color)
             if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
             setPadding(0, 6, 0, 6)
         }
