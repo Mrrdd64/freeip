@@ -275,7 +275,7 @@ class MainActivity : Activity() {
 
     private fun addResult(result: Outcome) {
         results.addView(text(
-            "\${if (result.ok) "●" else "○"}  \${result.name}  •  \${result.message}",
+            "${if (result.ok) "●" else "○"}  ${result.name}  •  ${result.message}",
             14, if (result.ok) 0xFF7AE0A1.toInt() else 0xFFFF8A8A.toInt()
         ))
     }
@@ -294,7 +294,7 @@ class MainActivity : Activity() {
         val arr = JSONArray(prefs.getString("history", "[]"))
         for (i in arr.length() - 1 downTo 0) {
             val item = arr.optJSONObject(i) ?: continue
-            results.addView(text("سابقه: \${item.optString("ip")}", 12, 0xFFB7C4D8.toInt()))
+            results.addView(text("سابقه: ${item.optString("ip")}", 12, 0xFFB7C4D8.toInt()))
         }
     }
 
