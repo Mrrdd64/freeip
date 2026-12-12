@@ -121,8 +121,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun selectedChecks(): List<Check> {
-        val full = level.checkedRadioButtonId == level.getChildAt(1).id
+    private fun selectedChecks(forceFull: Boolean = false): List<Check> {
+        val full = forceFull || level.checkedRadioButtonId == level.getChildAt(1).id
         val list = mutableListOf(
             Check("Google", "https://www.google.com/generate_204"),
             Check("Cloudflare", "https://www.cloudflare.com/cdn-cgi/trace"),
@@ -174,7 +174,7 @@ class MainActivity : Activity() {
                     results.removeAllViews()
                 }
                 val outcomes = mutableListOf<Outcome>()
-                for (c in selectedChecks()) {
+                for (c in selectedChecks(forceFull = true)) {
                     if (!autoRunning || Thread.currentThread().isInterrupted) break
                     val result = checkOne(c)
                     outcomes.add(result)
